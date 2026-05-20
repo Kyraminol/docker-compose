@@ -1,0 +1,18 @@
+version: "3.9"
+services:
+  openthread-border-router:
+    image: openthread/border-router:latest
+    privileged: true
+    volumes:
+      - /dev/net/tun:/dev/net/tun
+      - openthread-border-router-data:/data
+    devices:
+      - ${THREAD_RCP_DEV?:missing_THREAD_RCP_DEV}:/dev/ttyUSB0
+    network_mode: host
+    environment:
+      - OT_RCP_DEVICE=spinel+hdlc+uart:///dev/ttyUSB0
+      - OT_INFRA_IF=${OT_INFRA_IF?:missing_OT_INFRA_IF}
+      - OT_LOG_LEVEL=7
+
+volumes:
+  openthread-border-router-data:
