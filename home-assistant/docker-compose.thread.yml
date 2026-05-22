@@ -2,6 +2,7 @@ version: "3.9"
 services:
   openthread-border-router:
     image: openthread/border-router:latest
+    restart: unless-stopped
     privileged: true
     volumes:
       - /dev/net/tun:/dev/net/tun
@@ -13,5 +14,15 @@ services:
       - OT_INFRA_IF=${OT_INFRA_IF?:missing_OT_INFRA_IF}
       - OT_LOG_LEVEL=7
 
+matter-server:
+    image: ghcr.io/home-assistant-libs/python-matter-server:stable
+    restart: unless-stopped
+    privileged: true
+    network_mode: host
+    volumes:
+      - matter-server-data:/data
+      - /run/dbus:/run/dbus:ro
+
 volumes:
   openthread-border-router-data:
+  matter-server-data:
