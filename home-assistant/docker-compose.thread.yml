@@ -6,7 +6,6 @@ services:
     volumes:
       - /dev/net/tun:/dev/net/tun
       - openthread-border-router-data:/data
-    devices:
       - ${THREAD_RCP_DEV?:missing_THREAD_RCP_DEV}:/dev/ttyUSB0
     network_mode: host
     environment:
