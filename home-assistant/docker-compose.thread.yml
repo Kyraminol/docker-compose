@@ -14,7 +14,7 @@ services:
       - OT_INFRA_IF=${OT_INFRA_IF?:missing_OT_INFRA_IF}
       - OT_LOG_LEVEL=7
 
-matter-server:
+  matter-server:
     image: ghcr.io/home-assistant-libs/python-matter-server:stable
     restart: unless-stopped
     privileged: true
