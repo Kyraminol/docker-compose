@@ -26,7 +26,7 @@ services:
       - "--providers.docker.exposedByDefault=false"
       - "--providers.docker.network=traefik_bridge"
       - "--providers.docker.constraints=Label(`traefik.custom.instance`, `${TRAEFIK_CUSTOM_INSTANCE:-global}`) || !LabelRegex(`traefik.custom.instance`, `.+`)"
-      - "--providers.docker.defaultRule={{ if index .Labels \"traefik.custom.rule\" }}{{ index .Labels \"traefik.custom.rule\" }}{{ else }}Host{{ end }}(`{{ if index .Labels \"traefik.custom.host.start\" }}{{ index .Labels \"traefik.custom.host.start\" }}{{ else }}{{ index .Labels \"com.docker.stack.namespace\" }}{{ end }}.${DOMAIN:?missing_DOMAIN}{{ if index .Labels \"traefik.custom.host.end\" }}{{ index .Labels \"traefik.custom.host.end\" }}{{ end }}`){{ if index .Labels \"traefik.custom.extend\" }} {{ index .Labels \"traefik.custom.extend\" }}{{ end }}"
+      - "--providers.docker.defaultRule={{ if index .Labels \"traefik.custom.rule\" }}{{ index .Labels \"traefik.custom.rule\" }}{{ else }}Host{{ end }}(`{{ if index .Labels \"traefik.custom.host.start\" }}{{ index .Labels \"traefik.custom.host.start\" }}{{ else }}{{ index .Labels \"com.docker.compose.project\" }}{{ end }}.${DOMAIN:?missing_DOMAIN}{{ if index .Labels \"traefik.custom.host.end\" }}{{ index .Labels \"traefik.custom.host.end\" }}{{ end }}`){{ if index .Labels \"traefik.custom.extend\" }} {{ index .Labels \"traefik.custom.extend\" }}{{ end }}"
       - "--providers.file.directory=/dynamic-conf"
       - "--providers.file.watch=true"
     environment:
